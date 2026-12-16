@@ -6,11 +6,6 @@ module.exports = {
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
-    container: {
-      padding: {
-        DEFAULT: "1rem",
-      },
-    },
     screens: {
       sm: "640px",
       md: "768px",
@@ -19,25 +14,14 @@ module.exports = {
     },
     extend: {
       colors: {
+        ink: "#0B0C10",
         primary: "#161727",
         secondary: "#42434E",
         accent: "#F16324",
       },
-      backgroundImage: {
-        site: 'url("/white.svg")',
-      },
-      animation: {
-        "spin-slow": "spin 6s linear infinite",
-      },
       fontFamily: {
-        poppins: [`var(--font-poppins)`, "sans-serif"],
         sora: [`var(--font-sora)`, "sans-serif"],
       },
-    },
-  },
-  container: {
-    padding: {
-      DEFAULT: "1rem",
     },
   },
   plugins: [require("tailwind-scrollbar")],

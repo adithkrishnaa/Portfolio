@@ -1,27 +1,48 @@
-import React from "react";
-import { CodeBracketIcon, EyeIcon } from "@heroicons/react/24/outline";
-import Link from "next/link";
+import { motion } from "framer-motion";
+import { fadeUp } from "@/animate";
 
-const ProjectCard = ({ imgUrl, title,   previewUrl }) => {
+const ProjectCard = ({ project, index = 0 }) => {
   return (
-    <div>
-      <div
-        className="h-52 md:h-72 rounded-t-xl relative group"
-        style={{ background: `url(${imgUrl})`, backgroundSize: "cover" }}>
-        <div className="overlay items-center justify-center absolute top-0 left-0 w-full h-full bg-[#181818] bg-opacity-0 hidden group-hover:flex group-hover:bg-opacity-80 transition-all duration-500 ">
-      
-          <Link
-            href={previewUrl}
-            target="_blank"
-            className="h-14 w-14 border-2 relative rounded-full border-[#ADB7BE] hover:border-white group/link">
-            <EyeIcon className="h-10 w-10 text-[#ADB7BE] absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2  cursor-pointer group-hover/link:text-white" />
-          </Link>
+    <motion.a
+      href={project.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      variants={fadeUp(0.05 * index)}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, margin: "-60px" }}
+      className="card group flex flex-col overflow-hidden transition hover:border-white/25">
+      <div className="relative aspect-[16/10] overflow-hidden bg-white/5">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={project.image}
+          alt={`${project.title} screenshot`}
+          loading="lazy"
+          className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+        />
+      </div>
+      <div className="flex flex-1 flex-col gap-3 p-6">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="text-xs uppercase tracking-[0.18em] text-zinc-500">{project.kind}</p>
+            <h3 className="mt-1 text-lg font-semibold text-white">{project.title}</h3>
+          </div>
+          <span className="mt-1 text-zinc-500 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent">
+            ↗
+          </span>
         </div>
+        <p className="text-sm leading-relaxed text-zinc-400">{project.description}</p>
+        {project.tech.length > 0 && (
+          <div className="mt-auto flex flex-wrap gap-2 pt-2">
+            {project.tech.map((t) => (
+              <span key={t} className="chip">
+                {t}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
-      <div className="text-accent/70 rounded-b-xl mt-3 bg-[#181818]py-6 px-4">
-        <h5 className="text-xl font-semibold mb-2">{title}</h5>
-      </div>
-    </div>
+    </motion.a>
   );
 };
 
