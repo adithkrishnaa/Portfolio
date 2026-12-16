@@ -7,6 +7,13 @@ import { motion, useInView } from "framer-motion";
 
 const projectsData = [
   {
+    id: 5,
+    title: "J.P. Fernando & Sons - Company Website (Fishing nets & gear, Colombo)",
+    image: "/project5.jpg",
+    tag: ["All", "Web"],
+    previewUrl: "https://jpfernando.com/",
+  },
+  {
     id: 4,
     title: "Lernuz - School Management App (Next.js, Node.js, MongoDB, Tailwind CSS)",
     image: "/project4.svg",
