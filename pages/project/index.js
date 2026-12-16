@@ -1,88 +1,32 @@
-
-import  { useState, useRef } from "react";
-import ProjectCard from "../../components/ProjectCard";
-import { smoothIn } from "@/animate";
-
-import { motion, useInView } from "framer-motion";
-
-const projectsData = [
-  {
-    id: 4,
-    title: "Lernuz - School Management App (Next.js, Node.js, MongoDB, Tailwind CSS)",
-    image: "/project4.svg",
-    tag: ["All", "Web"],
-    previewUrl: "https://lernuz.com/",
-  },
-  {
-    id: 1,
-    title: "Responsive Landing Page (JavaScript, Tailwind CSS, EmailJS)",
-    image: "/project1.png",
-    tag: ["All", "Web"],
-    previewUrl: "https://boatmanoverseas.com/",
-  },
-  {
-    id: 2,
-    title: "E-commerce Website (Vite, React.js, Tailwind CSS,Firebase)",
-    image: "/project2.png",
-    tag: ["All", "Web"],
-    previewUrl: "https://eyarkaibanagal.netlify.app/",
-  },
-  {
-    id: 3,
-    title: "Real Estate Website (Vite, React.js, Tailwind CSS,MongoDB)",
-    image: "/project3.png",
-    tag: ["All", "Web"],
-    previewUrl: "http://mybrokers.co.in/",
-  },
-];
+import { motion } from "framer-motion";
+import { fadeUp } from "@/animate";
+import ProjectCard from "@/components/ProjectCard";
+import { projects } from "@/data/portfolio";
 
 const ProjectsSection = () => {
-  const [tag, setTag] = useState("All");
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
-
-
-
-  const filteredProjects = projectsData.filter((project) =>
-    project.tag.includes(tag)
-  );
-
-  const cardVariants = {
-    initial: { y: 50, opacity: 0 },
-    animate: { y: 0, opacity: 1 },
-  };
-
   return (
-    <section id="projects">
-      <motion.h2
-        variants={smoothIn("down", 0.2)}
+    <section id="projects" className="container-x pt-16 sm:pt-24">
+      <motion.p variants={fadeUp(0)} initial="hidden" animate="show" className="eyebrow">
+        Work
+      </motion.p>
+      <motion.h1
+        variants={fadeUp(0.08)}
         initial="hidden"
         animate="show"
-        exit="hidden"
-        className="text-center text-4xl font-bold text-accent mt-24  md:mb-2">
-        My Projects
-      </motion.h2>
-      <div className="text-black py-20 flex flex-row justify-center items-center gap-2 ">
-        <ul
-          ref={ref}
-          className="grid md:grid-cols-2 mb-10 gap-8 md:gap-20 px-28">
-          {filteredProjects.map((project, index) => (
-            <motion.li
-              key={index}
-              variants={smoothIn("up", 0.2)}
-              initial="hidden"
-              animate="show"
-              exit="hidden">
-              <ProjectCard
-                key={project.id}
-                title={project.title}
-                description={project.description}
-                imgUrl={project.image}
-                previewUrl={project.previewUrl}
-              />
-            </motion.li>
-          ))}
-        </ul>
+        className="mt-3 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+        Projects
+      </motion.h1>
+      <motion.p
+        variants={fadeUp(0.16)}
+        initial="hidden"
+        animate="show"
+        className="mt-4 max-w-2xl text-lg text-zinc-400">
+        Websites and web apps I&apos;ve built for businesses, schools and clients.
+      </motion.p>
+      <div className="mt-12 grid gap-6 md:grid-cols-2">
+        {projects.map((project, index) => (
+          <ProjectCard key={project.id} project={project} index={index} />
+        ))}
       </div>
     </section>
   );

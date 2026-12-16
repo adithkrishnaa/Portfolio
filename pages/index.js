@@ -1,110 +1,128 @@
 import Link from "next/link";
-import { motion } from "framer-motion";
 import Image from "next/image";
-import { smoothIn } from "@/animate";
+import { motion } from "framer-motion";
+import { fadeUp } from "@/animate";
+import ProjectCard from "@/components/ProjectCard";
+import { profile, stats, projects, experience } from "@/data/portfolio";
 
 const Home = () => {
+  const current = experience[0];
+
   return (
-    <div className="h-screen mt-20 py-2">
-      <div className="w-full  h-full">
-        <div className="text-center py-44 mb-20 h-full flex xl:pl-24 flex-col justify-center  xl:text-left container mx-auto">
+    <>
+      <section className="container-x grid items-center gap-12 pb-16 pt-16 sm:pt-24 lg:grid-cols-[1.4fr_1fr]">
+        <div>
+          <motion.div variants={fadeUp(0)} initial="hidden" animate="show">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-zinc-300">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              {profile.role} · now moving into AI engineering
+            </span>
+          </motion.div>
           <motion.h1
-            variants={smoothIn("down", 0.2)}
+            variants={fadeUp(0.08)}
             initial="hidden"
             animate="show"
-            exit="hidden"
-            className="h1">
-            Hi! I am
+            className="mt-6 text-4xl font-semibold leading-[1.1] tracking-tight text-white sm:text-6xl">
+            I build web products
             <br />
-            <span className="text-accent">Full-Stack Developer</span>
+            <span className="text-zinc-500">from interface to cloud.</span>
           </motion.h1>
           <motion.p
-            variants={smoothIn("down", 0.2)}
+            variants={fadeUp(0.16)}
             initial="hidden"
             animate="show"
-            exit="hidden"
-            className="max-w-sm text-black xl:max-w-xl mx-auto xl:mx-0 mb-10 xl:mb-8">
-            Full-Stack Developer with 4+ years of experience building scalable
-            web applications with the MERN stack, Next.js, Angular, Docker and
-            AWS. I build healthcare and education products end to end, from
-            responsive frontends and APIs to performance tuning and cloud
-            deployment. Currently expanding into AI engineering with Python and
-            LLM-powered applications.
+            className="mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+            {profile.summary} {profile.focus}
           </motion.p>
-          <div>
-            <Link
-              href="/contact"
-              className="px-6 inline-block py-3 w-full sm:w-fit rounded-full mr-4 bg-black hover:bg-slate-800 text-white">
-              Contact
+          <motion.div
+            variants={fadeUp(0.24)}
+            initial="hidden"
+            animate="show"
+            className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link href="/project" className="btn-primary">
+              View my work
             </Link>
-            <Link
-              href="/Adithkrishna_Full_Stack_Developer.pdf"
-              target="_blank" // Opens the link in a new tab/window
+            <a
+              href={profile.resume}
+              target="_blank"
               rel="noopener noreferrer"
-              className="px-1 inline-block py-1 w-full sm:w-fit rounded-full bg-gradient-to-br from-primary-500 to-secondary-500 hover:bg-slate-800 text-white mt-3">
-              <span className="block bg-[#121212] hover:bg-slate-800 rounded-full px-5 py-2">
-                Download CV
-              </span>
-            </Link>
-            <div className="mt-5 mx-auto pb-20">
-              <motion.div
-                variants={smoothIn("left", 0.2)}
-                initial="hidden"
-                animate="show"
-                exit="hidden"
-                className="flex mx-auto gap-2">
-                <Link
-                  href="https://www.linkedin.com/in/adithkrishna-shanmugam-9bb870167/"
-                  target="_blank">
-                  <Image
-                    src="/linkedin.png"
-                    alt="hero image"
-                    className=" z-30 rounded-full "
-                    width={30}
-                    height={40}
-                  />
-                </Link>
-                <Link href="https://github.com/adithkrishnaa" target="_blank">
-                  <Image
-                    src="/github.png"
-                    alt="hero image"
-                    className=" z-30 rounded-full "
-                    width={30}
-                    height={40}
-                  />
-                </Link>
-                <Link href="mailto:sak162000@gmail.com" target="_blank">
-                  <Image
-                    src="/email.png"
-                    alt="hero image"
-                    className=" z-30 "
-                    width={30}
-                    height={40}
-                  />
-                </Link>
-              </motion.div>
-            </div>
-          </div>
+              className="btn-ghost">
+              Download CV
+            </a>
+          </motion.div>
         </div>
-      </div>
 
-      <div className="w-full hidden xl:flex  overflow-y-hidden">
         <motion.div
-          variants={smoothIn("up", 0.2)}
+          variants={fadeUp(0.2)}
           initial="hidden"
           animate="show"
-          exit="hidden"
-          className="w-full h-screen max-w-[670px] max-h-[700px] absolute top-8 lg:bottom-0 lg:-right-20 ">
-          <Image
-            src="/profile.png"
-            alt="hero image"
-            className=" z-30 rounded-full "
-            width={400}
-            height={500}
-          />
+          className="relative mx-auto hidden w-full max-w-sm lg:block">
+          <div className="absolute -inset-6 rounded-full bg-accent/20 blur-3xl" />
+          <div className="card relative overflow-hidden rounded-[2rem] p-2">
+            <Image
+              src="/profile.png"
+              alt="Adithkrishna S"
+              width={480}
+              height={480}
+              priority
+              className="h-auto w-full rounded-[1.6rem] object-cover"
+            />
+          </div>
+          <div className="card absolute -bottom-6 -left-8 bg-ink/90 px-4 py-3 backdrop-blur">
+            <p className="text-xs text-zinc-500">Currently</p>
+            <p className="text-sm font-medium text-white">
+              {current.role} at {current.company}
+            </p>
+          </div>
         </motion.div>
-      </div>
-    </div>
+      </section>
+
+      <section className="container-x">
+        <div className="grid gap-4 sm:grid-cols-3">
+          {stats.map((s, i) => (
+            <motion.div
+              key={s.label}
+              variants={fadeUp(0.05 * i)}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true }}
+              className="card p-6">
+              <p className="text-3xl font-semibold text-white">{s.value}</p>
+              <p className="mt-1 text-sm text-zinc-400">{s.label}</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      <section className="container-x mt-24">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="eyebrow">Selected work</p>
+            <h2 className="section-title mt-3">Recent projects</h2>
+          </div>
+          <Link href="/project" className="text-sm text-zinc-400 hover:text-white">
+            All projects →
+          </Link>
+        </div>
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          {projects.slice(0, 2).map((p, i) => (
+            <ProjectCard key={p.id} project={p} index={i} />
+          ))}
+        </div>
+      </section>
+
+      <section className="container-x mt-24">
+        <div className="card flex flex-col items-start justify-between gap-6 p-8 sm:flex-row sm:items-center sm:p-10">
+          <div>
+            <h2 className="text-2xl font-semibold text-white">Have a project in mind?</h2>
+            <p className="mt-2 text-zinc-400">I&apos;m open to full-stack and AI engineering roles and freelance work.</p>
+          </div>
+          <Link href="/contact" className="btn-primary shrink-0">
+            Get in touch
+          </Link>
+        </div>
+      </section>
+    </>
   );
 };
 

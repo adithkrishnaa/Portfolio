@@ -1,212 +1,106 @@
-import React, { useTransition, useState } from "react";
 import Image from "next/image";
-import TabButton from "../../components/TabButton";
 import { motion } from "framer-motion";
-import { smoothIn } from "@/animate";
+import { fadeUp } from "@/animate";
+import { profile, skills, experience, education } from "@/data/portfolio";
 
-const SKILL_GROUPS = [
-  {
-    label: "Languages",
-    items: "JavaScript, TypeScript, Python, Java, Node.js",
-  },
-  {
-    label: "Frontend",
-    items:
-      "React.js, Next.js, Angular, HTML5, CSS3, Tailwind CSS, Bootstrap, Framer Motion, GSAP",
-  },
-  { label: "Backend", items: "Node.js, Express.js, REST APIs, Sequelize" },
-  { label: "Databases", items: "MongoDB, MySQL, PostgreSQL" },
-  { label: "Cloud & DevOps", items: "AWS (EC2, S3, RDS), Docker, Git, GitHub" },
-  { label: "Tools", items: "VS Code, Figma, WordPress, Shopify, Webflow" },
-  {
-    label: "Currently learning",
-    items: "Python for AI, machine learning and LLM-powered applications",
-  },
-];
-
-const EXPERIENCE = [
-  {
-    role: "Full Stack Developer",
-    company: "Fractorize Technologies, Coimbatore.",
-    dates: "12/25 - Present",
-    points: [
-      "Developing scalable healthcare and medical domain web applications using the MERN stack and Next.js.",
-      "Built responsive frontend interfaces and backend APIs for medical workflows, patient-related data and internal dashboards.",
-      "Implemented Docker-based deployment workflows and managed AWS services including EC2, S3 and RDS.",
-    ],
-  },
-  {
-    role: "Full Stack Developer",
-    company: "Live Cristle, Bengaluru.",
-    dates: "01/25 - 05/25",
-    points: [
-      "Forged a user-friendly React.js dashboard that visualized key performance indicators and fixed 10+ bugs per week, improving data accessibility.",
-      "Enhanced application loading speeds by 30% through strategic code refactoring and image optimization, improving user engagement and reducing bounce rates.",
-    ],
-  },
-  {
-    role: "Associate Trainer & Developer",
-    company: "Skill Safari, Coimbatore.",
-    dates: "01/24 - 08/24",
-    points: [
-      "Designed web-based training platforms, improving student engagement by 20%.",
-      "Developed interactive coding challenges to reinforce learning.",
-    ],
-  },
-  {
-    role: "Trainee Engineer",
-    company: "Tiruppur Smart City Limited, Tiruppur.",
-    dates: "11/21 - 05/23",
-    points: [
-      "Developed and maintained smart city web applications.",
-      "Led a team in optimizing digital infrastructure, reducing data processing time by 40%.",
-    ],
-  },
-];
-
-const TAB_DATA = [
-  {
-    title: "Skills",
-    id: "skills",
-    content: (
-      <ul className="list-disc pl-2 space-y-2">
-        {SKILL_GROUPS.map((group) => (
-          <li key={group.label}>
-            <span className="text-accent">{group.label}</span>
-            <br />
-            {group.items}
-          </li>
-        ))}
-      </ul>
-    ),
-  },
-  {
-    title: "Education",
-    id: "education",
-    content: (
-      <ul className="list-disc pl-2 overflow-scroll">
-        <li>
-          <span className="text-accent">SSLC</span>
-          <br />
-          Venkateshwara Vidhyalaya Matric Hr.Sec School.
-        </li>
-        <li>
-          <span className="text-accent">HSC</span>
-          <br />
-          Venkateshwara Vidhyalaya Matric Hr.Sec School.
-        </li>
-        <li>
-          <span className="text-accent">
-            Bachelor Of Engineering In Electrical And Electronics Engineering
-          </span>
-          <br />
-          KPR Institute of Engineering and Technology.{" "}
-          <span className="text-accent">08/17 - 06/21</span>
-        </li>
-      </ul>
-    ),
-  },
-  {
-    title: "Experience",
-    id: "experience",
-    content: (
-      <ul className="list-disc pl-2 space-y-4">
-        {EXPERIENCE.map((job) => (
-          <li key={job.company} className="text-primary">
-            <span className="text-accent">{job.role}</span>
-            <br />
-            {job.company} <span className="text-accent">{job.dates}</span>
-            <br />
-            <span>
-              {job.points.map((point, i) => (
-                <span key={i}>
-                  {point}
-                  <br />
-                </span>
-              ))}
-            </span>
-          </li>
-        ))}
-      </ul>
-    ),
-  },
-];
+const reveal = (i = 0) => ({
+  variants: fadeUp(0.05 * i),
+  initial: "hidden",
+  whileInView: "show",
+  viewport: { once: true, margin: "-40px" },
+});
 
 const About = () => {
-  const [tab, setTab] = useState("skills");
-  const [isPending, startTransition] = useTransition();
-
-  const handleTabChange = (id) => {
-    startTransition(() => {
-      setTab(id);
-    });
-  };
-
   return (
-    <section className="text-black/60 overflow-y-auto">
-      <div className="md:grid lg:grid-cols-2 gap-8 w-full items-center py-8 px-10 xl:gap-16 sm:py-16 xl:px-16">
-        <motion.div
-          variants={smoothIn("up", 0.3)}
-          initial="hidden"
-          animate="show"
-          exit="hidden">
-          <Image
-            src="/profile.png"
-            className=" -mt-32 hidden lg:flex rounded-full"
-            width={500}
-            height={500}
-          />
+    <div className="container-x pt-16 sm:pt-24">
+      <section className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
+        <motion.div {...reveal()} className="hidden lg:block">
+          <div className="card sticky top-24 overflow-hidden p-2">
+            <Image
+              src="/profile.png"
+              alt="Adithkrishna S"
+              width={420}
+              height={420}
+              className="h-auto w-full rounded-xl object-cover"
+            />
+          </div>
         </motion.div>
 
-        <div className="mt-4 md:mt-0 pb-20 text-left flex w-full flex-col h-full">
-          <motion.div
-            variants={smoothIn("down", 0.2)}
-            initial="hidden"
-            animate="show"
-            exit="hidden">
-            <h2 className="text-4xl font-bold text-black mb-4 mt-5">
-              About Me
-            </h2>
-          
-          </motion.div>
+        <div>
+          <motion.p {...reveal()} className="eyebrow">
+            About me
+          </motion.p>
+          <motion.h1 {...reveal(1)} className="mt-3 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+            Full-stack developer, based in {profile.location.split(",")[0]}.
+          </motion.h1>
+          <motion.p {...reveal(2)} className="mt-6 text-lg leading-relaxed text-zinc-400">
+            {profile.summary}
+          </motion.p>
+          <motion.p {...reveal(3)} className="mt-4 text-lg leading-relaxed text-zinc-300">
+            {profile.focus}
+          </motion.p>
 
-          <motion.div
-            variants={smoothIn("left", 0.2)}
-            initial="hidden"
-            animate="show"
-            exit="hidden"
-            className="flex flex-row w-full text-blue-800 justify-start mt-8">
-            <TabButton
-              className="text-blue-500"
-              selectTab={() => handleTabChange("skills")}
-              active={tab === "skills"}>
-              {" "}
-              Skills{" "}
-            </TabButton>
-            <TabButton
-              selectTab={() => handleTabChange("education")}
-              active={tab === "education"}>
-              {" "}
-              Education{" "}
-            </TabButton>
-            <TabButton
-              selectTab={() => handleTabChange("experience")}
-              active={tab === "experience"}>
-              {" "}
-              Experience{" "}
-            </TabButton>
-          </motion.div>
-          <motion.div
-            variants={smoothIn("right", 0.2)}
-            initial="hidden"
-            animate="show"
-            exit="hidden"
-            className="mt-8 text-blue-400 ">
-            {TAB_DATA.find((t) => t.id === tab).content}
-          </motion.div>
+          <div className="mt-16">
+            <h2 className="section-title">Experience</h2>
+            <ol className="mt-8 space-y-4">
+              {experience.map((job, i) => (
+                <motion.li key={job.company} {...reveal(i)} className="card p-6">
+                  <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+                    <h3 className="text-lg font-semibold text-white">
+                      {job.role} <span className="text-zinc-500">at</span>{" "}
+                      <span className="text-accent">{job.company}</span>
+                    </h3>
+                    <p className="shrink-0 text-sm text-zinc-500">{job.dates}</p>
+                  </div>
+                  <p className="mt-1 text-sm text-zinc-500">{job.place}</p>
+                  <ul className="mt-4 space-y-2 text-sm leading-relaxed text-zinc-400">
+                    {job.points.map((point) => (
+                      <li key={point} className="flex gap-3">
+                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-zinc-500" />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                </motion.li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="mt-16">
+            <h2 className="section-title">Skills</h2>
+            <div className="mt-8 space-y-6">
+              {skills.map((group, i) => (
+                <motion.div key={group.label} {...reveal(i)}>
+                  <p className="mb-3 text-sm font-medium text-zinc-300">{group.label}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <span key={item} className="chip">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-16">
+            <h2 className="section-title">Education</h2>
+            <div className="mt-8 space-y-4">
+              {education.map((e, i) => (
+                <motion.div key={e.title} {...reveal(i)} className="card flex flex-col justify-between gap-1 p-6 sm:flex-row sm:items-baseline">
+                  <div>
+                    <h3 className="font-semibold text-white">{e.title}</h3>
+                    <p className="mt-1 text-sm text-zinc-400">{e.school}</p>
+                  </div>
+                  {e.dates && <p className="shrink-0 text-sm text-zinc-500">{e.dates}</p>}
+                </motion.div>
+              ))}
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 };
 

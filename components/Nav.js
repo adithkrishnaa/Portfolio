@@ -1,49 +1,50 @@
-
-import { HiAcademicCap, HiHomeModern, HiMegaphone, HiMiniBriefcase, HiMiniCube, HiRocketLaunch } from 'react-icons/hi2';
+import Link from "next/link";
+import { useRouter } from "next/router";
+import { profile } from "@/data/portfolio";
 
 export const navigationData = [
-  { name: "home", path: "/", icon: <HiHomeModern /> },
-  { name: "about", path: "/about", icon: <HiAcademicCap /> },
-  { name: "project", path: "/project", icon: <HiMiniBriefcase /> },
-  { name: "contact", path: "/contact", icon: <HiRocketLaunch /> },
+  { name: "Home", path: "/" },
+  { name: "About", path: "/about" },
+  { name: "Projects", path: "/project" },
+  { name: "Contact", path: "/contact" },
 ];
 
-import Link from 'next/link';
-
-import { useRouter } from 'next/router';
-
 const Nav = () => {
-  const router = useRouter();
-  const pathname = router.pathname;
+  const { pathname } = useRouter();
+
   return (
-    <nav className="flex flex-col items-center xl:justify-center gap-y-4 fixed h-max bottom-0 mt-auto xl:left-4 z-50 top-0 w-full xl:w-16 xl:max-w-md xl:h-screen">
-      <div className=" flex xl:flex-col w-full items-center justify-between xl:justify-center gap-y-16 gap-x-10 px-4 md:px-40 xl:px-2 h-20 bg-slate-300 xl:h-max py-8 text-3xl xl:text-xl xl:rounded-full backdrop-blur-sm"> 
-        {
-          navigationData.map((link, index) => {
+    <header className="sticky top-0 z-50 border-b border-white/5 bg-ink/70 backdrop-blur-md">
+      <div className="container-x flex h-16 items-center justify-between gap-4">
+        <Link href="/" className="text-base font-semibold tracking-tight text-white">
+          Adithkrishna<span className="text-accent">.</span>
+        </Link>
+        <nav className="flex items-center gap-0.5 text-[13px] sm:gap-1 sm:text-sm">
+          {navigationData.map((link) => {
+            const active = link.path === pathname;
             return (
-              <Link 
-              href={link.path}
-              key={index}
-              className = {
-              `${link.path == pathname && 'text-accent'} relative flex items-center group hover:text-accent transition-all duration-300`
-              }
-              >
-               <div className='hidden absolute pl-12 left-0 xl:group-hover:flex'>
-                <div className='bg-accent relative flex text-white items-center px-4 py-2 rounded-full'>
-                  <div className="text-[14px] leading-none font-semibold capitalize">
-                    {link.name}
-                  </div>
-                </div>
-               </div>
-
-               {link.icon}
+              <Link
+                key={link.path}
+                href={link.path}
+                className={`rounded-full px-2.5 py-1.5 transition sm:px-3 ${
+                  active
+                    ? "bg-white/10 text-white"
+                    : "text-zinc-400 hover:text-white"
+                }`}>
+                {link.name}
               </Link>
-            ) 
-          })
-        }
+            );
+          })}
+          <a
+            href={profile.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-2 hidden rounded-full border border-white/15 px-4 py-1.5 text-zinc-100 transition hover:border-accent hover:text-accent sm:inline-block">
+            Resume
+          </a>
+        </nav>
       </div>
-    </nav>
-  )
-}
+    </header>
+  );
+};
 
-export default Nav
+export default Nav;

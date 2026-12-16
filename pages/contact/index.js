@@ -1,55 +1,51 @@
 import { motion } from "framer-motion";
-import { smoothIn } from "@/animate";
+import { fadeUp } from "@/animate";
+import { contact } from "@/data/portfolio";
+
+const channels = [
+  { label: "Email", value: contact.email, href: `mailto:${contact.email}` },
+  { label: "WhatsApp", value: contact.phone, href: contact.whatsapp, external: true },
+  { label: "Phone", value: contact.phone, href: contact.phoneHref },
+  { label: "LinkedIn", value: "adithkrishna-shanmugam", href: contact.linkedin, external: true },
+  { label: "GitHub", value: "adithkrishnaa", href: contact.github, external: true },
+];
 
 const Contact = () => {
   return (
-    <div className="h-full">
-      <div className="container mx-auto  text-center xl:text-left flex items-center justify-center h-full">
-        <div className="flex flex-col w-full mb-10 py-32 ">
-          <h2 className="h2 text-center mt-28 text-accent mb-10">Contact Me</h2>
-          {/*   <form action="" className="flex flex-1 flex-col gap-6 w-full mx-auto">
-            <input type="text" placeholder="Name" className="input" />
-
-            <div className="flex gap-x-6 w-full">
-              <input type="email" placeholder="Email" className="input" />
-              <input type="text" placeholder="Moblie No" className="input" />
-            </div>
-
-            <input type="text" placeholder="subject" className="input" />
-            <textarea placeholder="Message" className="textarea" />
-
-            <button
-              type="submit"
-              className="bg-accent hover:bg-accent/50 text-white font-medium py-2.5 px-5 rounded-lg w-full">
-              Send Message
-            </button>
-          </form> */}
-
-          <div className="text-black grid grid-cols-1 md:grid-cols-3 gap-5 place-items-center">
-            <div className="space-y-2">
-              <h3 className="text-3xl text-center font-semibold">Email Id</h3>
-              <p className="text-accent font-medium">
-                <a href="mailto:sak162000@gmail.com">sak162000@gmail.com</a>
-              </p>
-            </div>
-            <div className="space-y-2">
-              <h3 className="text-3xl text-center font-semibold">WhatsApp</h3>
-              <p className="text-accent font-medium">
-                <a href="https://wa.me/918610924438" target="_blank">
-                  +91 8610924438
-                </a>
-              </p>
-            </div>
-            <div className="space-y-2">
-              <h3 className="text-3xl text-center font-semibold">Phone</h3>
-              <p className="text-accent font-medium">
-                <a href="tel:+918610924438">+91 8610924438</a>
-              </p>
-            </div>
-          </div>
-        </div>
+    <section className="container-x pt-16 sm:pt-24">
+      <motion.p variants={fadeUp(0)} initial="hidden" animate="show" className="eyebrow">
+        Contact
+      </motion.p>
+      <motion.h1
+        variants={fadeUp(0.08)}
+        initial="hidden"
+        animate="show"
+        className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-white sm:text-6xl">
+        Let&apos;s build something together.
+      </motion.h1>
+      <motion.p
+        variants={fadeUp(0.16)}
+        initial="hidden"
+        animate="show"
+        className="mt-6 max-w-xl text-lg text-zinc-400">
+        Open to full-stack and AI engineering roles and freelance projects. The quickest way to reach me is by email or WhatsApp.
+      </motion.p>
+      <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {channels.map((c, i) => (
+          <motion.a
+            key={c.label}
+            href={c.href}
+            {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            variants={fadeUp(0.05 * i)}
+            initial="hidden"
+            animate="show"
+            className="card group p-6 transition hover:border-white/25">
+            <p className="text-xs uppercase tracking-[0.18em] text-zinc-500">{c.label}</p>
+            <p className="mt-2 break-all text-lg font-medium text-white group-hover:text-accent">{c.value}</p>
+          </motion.a>
+        ))}
       </div>
-    </div>
+    </section>
   );
 };
 
