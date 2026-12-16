@@ -4,22 +4,79 @@ import TabButton from "../../components/TabButton";
 import { motion } from "framer-motion";
 import { smoothIn } from "@/animate";
 
+const SKILL_GROUPS = [
+  {
+    label: "Languages",
+    items: "JavaScript, TypeScript, Python, Java, Node.js",
+  },
+  {
+    label: "Frontend",
+    items:
+      "React.js, Next.js, Angular, HTML5, CSS3, Tailwind CSS, Bootstrap, Framer Motion, GSAP",
+  },
+  { label: "Backend", items: "Node.js, Express.js, REST APIs, Sequelize" },
+  { label: "Databases", items: "MongoDB, MySQL, PostgreSQL" },
+  { label: "Cloud & DevOps", items: "AWS (EC2, S3, RDS), Docker, Git, GitHub" },
+  { label: "Tools", items: "VS Code, Figma, WordPress, Shopify, Webflow" },
+  {
+    label: "Currently learning",
+    items: "Python for AI, machine learning and LLM-powered applications",
+  },
+];
+
+const EXPERIENCE = [
+  {
+    role: "Full Stack Developer",
+    company: "Fractorize Technologies, Coimbatore.",
+    dates: "12/25 - Present",
+    points: [
+      "Developing scalable healthcare and medical domain web applications using the MERN stack and Next.js.",
+      "Built responsive frontend interfaces and backend APIs for medical workflows, patient-related data and internal dashboards.",
+      "Implemented Docker-based deployment workflows and managed AWS services including EC2, S3 and RDS.",
+    ],
+  },
+  {
+    role: "Full Stack Developer",
+    company: "Live Cristle, Bengaluru.",
+    dates: "01/25 - 05/25",
+    points: [
+      "Forged a user-friendly React.js dashboard that visualized key performance indicators and fixed 10+ bugs per week, improving data accessibility.",
+      "Enhanced application loading speeds by 30% through strategic code refactoring and image optimization, improving user engagement and reducing bounce rates.",
+    ],
+  },
+  {
+    role: "Associate Trainer & Developer",
+    company: "Skill Safari, Coimbatore.",
+    dates: "01/24 - 08/24",
+    points: [
+      "Designed web-based training platforms, improving student engagement by 20%.",
+      "Developed interactive coding challenges to reinforce learning.",
+    ],
+  },
+  {
+    role: "Trainee Engineer",
+    company: "Tiruppur Smart City Limited, Tiruppur.",
+    dates: "11/21 - 05/23",
+    points: [
+      "Developed and maintained smart city web applications.",
+      "Led a team in optimizing digital infrastructure, reducing data processing time by 40%.",
+    ],
+  },
+];
+
 const TAB_DATA = [
   {
     title: "Skills",
     id: "skills",
     content: (
-      <ul className="list-disc pl-2 overflow-scroll">
-        <li>Node.js</li>
-        <li>Express</li>
-        <li>PostgreSQL</li>
-        <li>MangoDB</li>
-        <li>Sequelize</li>
-        <li>JavaScript</li>
-        <li>React</li>
-        <li>Nextjs</li>
-        <li>Python</li>
-        <li>AWS</li>
+      <ul className="list-disc pl-2 space-y-2">
+        {SKILL_GROUPS.map((group) => (
+          <li key={group.label}>
+            <span className="text-accent">{group.label}</span>
+            <br />
+            {group.items}
+          </li>
+        ))}
       </ul>
     ),
   },
@@ -43,74 +100,33 @@ const TAB_DATA = [
             Bachelor Of Engineering In Electrical And Electronics Engineering
           </span>
           <br />
-          KPR Institute of Engineering and Technology
+          KPR Institute of Engineering and Technology.{" "}
+          <span className="text-accent">08/17 - 06/21</span>
         </li>
       </ul>
     ),
   },
   {
-    title: "Expercience",
-    id: "certifications",
+    title: "Experience",
+    id: "experience",
     content: (
-      <ul className="list-disc pl-2 ">
-        <li className="text-primary">
-          <span className="text-accent">Trainee Engineer</span>
-          <br />
-          Tiruppur Smart City Limited, Tiruppur.{" "}
-          <span className="text-accent">11/21 - 05/23</span>
-        </li>
-        <span>
-          Developed and maintained the front-end of the Tiruppur Smart City
-          website using HTML, CSS, JavaScript, React,Tailwind css and Bootstrap.
-          <br />
-          Collaborated with backend developers and designers to ensure seamless
-          integration and functionality of web applications.
-        </span>
-        {/*      <li className="text-primary">
-          <span className="text-accent">IT & Web Developer</span>
-          <br />
-          Basket Hunt Pvt Ltd.{" "}
-          <span className="text-accent">10/23 - 12/23</span>
-        </li>
-        <span>
-          Developed a web application with React framework, improving user
-          interface design and functionality by 25%.
-          <br />
-          Conducted usability testing and gathered feedback to iterate on
-          interface improvements.
-        </span> */}
-        <li className="text-primary">
-          <span className="text-accent"> Associate Trainer & Developer</span>
-          <br />
-          Skill Safari, Coimbatore.{" "}
-          <span className="text-accent">01/24 - Present</span>
-        </li>
-        <span>
-          Created structured course materials on web development technologies,
-          resulting in a 20% increase in student participation and
-          understanding.
-          <br />
-          Developed and maintained training-related web applications using HTML,
-          CSS, JavaScript, and React, enhancing the learning platform's
-          functionality and user experience.
-        </span>
-
-        <li className="text-primary">
-          <span className="text-accent"> Full Stack Developer</span>
-          <br />
-          Live Cristle, Bengaluru.{" "}
-          <span className="text-accent">01/24 - Present</span>
-        </li>
-        <span>
-          Forged a user-friendly dashboard utilizing React.js that visualized
-          key performance indicators; personally wrote 500+ lines of code, and
-          fixed 10+ bugs per week, improving data accessibility.
-          <br />
-          Enhanced application loading speeds by 30% through strategic code
-          refactoring and image optimization techniques, directly improving user
-          engagement and decreasing bounce rates, which led to a 15% rise in
-          conversions.
-        </span>
+      <ul className="list-disc pl-2 space-y-4">
+        {EXPERIENCE.map((job) => (
+          <li key={job.company} className="text-primary">
+            <span className="text-accent">{job.role}</span>
+            <br />
+            {job.company} <span className="text-accent">{job.dates}</span>
+            <br />
+            <span>
+              {job.points.map((point, i) => (
+                <span key={i}>
+                  {point}
+                  <br />
+                </span>
+              ))}
+            </span>
+          </li>
+        ))}
       </ul>
     ),
   },
@@ -174,10 +190,10 @@ const About = () => {
               Education{" "}
             </TabButton>
             <TabButton
-              selectTab={() => handleTabChange("certifications")}
-              active={tab === "certifications"}>
+              selectTab={() => handleTabChange("experience")}
+              active={tab === "experience"}>
               {" "}
-              Expercience{" "}
+              Experience{" "}
             </TabButton>
           </motion.div>
           <motion.div
