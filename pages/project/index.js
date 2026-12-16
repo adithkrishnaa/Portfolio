@@ -7,6 +7,13 @@ import { motion, useInView } from "framer-motion";
 
 const projectsData = [
   {
+    id: 4,
+    title: "Lernuz - School Management App (Next.js, Node.js, MongoDB, Tailwind CSS)",
+    image: "/project4.svg",
+    tag: ["All", "Web"],
+    previewUrl: "https://lernuz.com/",
+  },
+  {
     id: 1,
     title: "Responsive Landing Page (JavaScript, Tailwind CSS, EmailJS)",
     image: "/project1.png",
@@ -22,7 +29,7 @@ const projectsData = [
   },
   {
     id: 3,
-    title: "Real Estate Website (Vite, React.js, Tailwind CSS,MangoDB)",
+    title: "Real Estate Website (Vite, React.js, Tailwind CSS,MongoDB)",
     image: "/project3.png",
     tag: ["All", "Web"],
     previewUrl: "http://mybrokers.co.in/",
