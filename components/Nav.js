@@ -18,14 +18,14 @@ const Nav = () => {
         <Link href="/" className="text-base font-semibold tracking-tight text-white">
           Adithkrishna<span className="text-accent">.</span>
         </Link>
-        <nav className="flex items-center gap-1 text-sm">
+        <nav className="flex items-center gap-0.5 text-[13px] sm:gap-1 sm:text-sm">
           {navigationData.map((link) => {
             const active = link.path === pathname;
             return (
               <Link
                 key={link.path}
                 href={link.path}
-                className={`rounded-full px-3 py-1.5 transition ${
+                className={`rounded-full px-2.5 py-1.5 transition sm:px-3 ${
                   active
                     ? "bg-white/10 text-white"
                     : "text-zinc-400 hover:text-white"
