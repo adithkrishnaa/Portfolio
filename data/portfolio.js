@@ -138,7 +138,7 @@ export const projects = [
       "School management platform with role-based dashboards for administrators, teachers, students and parents.",
     tech: ["Next.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "AWS"],
     image: "/project4.svg",
-    url: "https://lernuz.com/",
+    url: "https://school-management-system-grtc.onrender.com/",
     demo: {
       url: "https://school-management-system-grtc.onrender.com/",
       login: "school.admin@example.com / Demo@1234",
