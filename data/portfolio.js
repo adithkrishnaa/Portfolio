@@ -139,6 +139,10 @@ export const projects = [
     tech: ["Next.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "AWS"],
     image: "/project4.svg",
     url: "https://lernuz.com/",
+    demo: {
+      url: "https://school-management-system-grtc.onrender.com/",
+      login: "school.admin@example.com / Demo@1234",
+    },
   },
   {
     id: 1,
